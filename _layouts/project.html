@@ -10,7 +10,7 @@ layout: default
   <div class="container">
     <div class="card card-profile shadow px-4 py-4">
       <div class="lab-project-back">
-        <a href="{{ '/research.html' | relative_url }}">Back to project directory</a>
+        <a href="{{ '/research.html' | relative_url }}"><i class="fa fa-arrow-left"></i> Back to project directory</a>
       </div>
 
       <div class="row align-items-center">
@@ -58,6 +58,31 @@ layout: default
           </div>
         </div>
       </div>
+
+      {% if page.data_link %}
+      <div class="row mt-4">
+        <div class="col-12">
+          <div class="lab-card">
+            <h3>Data availability</h3>
+            <p>The dataset for this project is hosted externally due to its size.</p>
+            <a class="btn btn-default" href="{{ page.data_link }}" target="_blank" rel="noopener">{{ page.data_label | default: "Access dataset" }}</a>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if page.video_id %}
+      <div class="row mt-4">
+        <div class="col-12">
+          <div class="lab-card">
+            <h3>Project video</h3>
+            <div class="embed-responsive embed-responsive-16by9">
+              <iframe src="https://www.youtube.com/embed/{{ page.video_id }}" title="{{ page.title }} video" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
 
       {% if content and content != "" %}
       <div class="mt-4">

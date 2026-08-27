@@ -59,7 +59,7 @@ layout: default
         </div>
       </div>
 
-      {% if page.data_link %}
+      {% if page.data_link and page.show_data != false %}
       <div class="row mt-4">
         <div class="col-12">
           <div class="lab-card">
@@ -71,7 +71,7 @@ layout: default
       </div>
       {% endif %}
 
-      {% if page.video_id %}
+      {% if page.video_id and page.show_video != false %}
       <div class="row mt-4">
         <div class="col-12">
           <div class="lab-card">

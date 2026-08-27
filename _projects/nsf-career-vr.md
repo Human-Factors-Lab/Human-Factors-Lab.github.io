@@ -6,8 +6,10 @@ start_date: 2020-08-15
 icon_image: /assets/img/icons/vr_headset.png
 image: /assets/img/ouhfs/research/VRcombined.png
 video_id: Wo5NvLmCxhY
+show_video: false
 data_link: https://zenodo.org/records/21794996?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjQ3NGNiNmQyLTIzOTctNDI5MC1hYTg5LTcyZWI4OWZlNDU0MCIsImRhdGEiOnt9LCJyYW5kb20iOiI1YmQzNWJkNDI4MjY0ZTg0MjYwNTRmMWRmY2E0YmIyMiJ9.BaNZyQuUhTEBrZIKqxp1c1nthpCpgRmvxSnfkBqR17e9DKXl23x6kZwqEUhAGG1pieYKcMlhqdpmeUzi2lvsyw
 data_label: Access dataset on Zenodo
+show_data: false
 gallery:
   - /assets/img/ouhfs/research/VRBrainHand.png
 tags:

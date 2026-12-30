@@ -4,12 +4,19 @@ title: Research
 header:
   title: Research Projects
   excerpt: >
-    A searchable directory of OU HFS Lab projects, including NSF, FAA, and other collaborative research areas.
+    OU HFS Lab projects, including NSF, FAA, and other collaborative research areas.
+  # was: A searchable directory of OU HFS Lab projects, including NSF, FAA, and other collaborative research areas.
   background-image: /assets/img/ouhfs/home/scanpathtower.jpg
 ---
 
 {% assign projects = site.projects | sort: "order" %}
 
+<!-- Single-page layout (like the old ouhfs.github.io research page): every project shown in full, one after another.
+     Each section pulls the project's own page content, so editing a project file updates both places. -->
+{% include research_sections.html projects=projects %}
+
+{% comment %} Hidden for now: previous layout (research themes + searchable/filterable project directory).
+To roll back, move this block out of the comment and delete the single-page layout above.
 ## Research Themes
 
 <ul class="lab-inline-list">
@@ -42,13 +49,13 @@ header:
 
   <p class="lab-project-status" data-project-status>Showing all projects.</p>
 
-  <div class="lab-project-grid">
+  <div class="lab-project-grid lab-project-grid--list">
     {% for project in projects %}
     {% assign tag_text = project.tags | join: ' ' | downcase %}
     {% assign search_text = project.title | append: ' ' | append: project.funder | append: ' ' | append: project.card_summary | append: ' ' | append: tag_text | downcase %}
     <a
       href="{{ project.url | relative_url }}"
-      class="lab-project-card"
+      class="lab-project-card lab-project-card--row"
       data-project-card
       data-project-slug="{{ project.slug }}"
       data-project-tags="{{ tag_text }}"
@@ -61,13 +68,15 @@ header:
         <i class="{{ project.icon }}"></i>
         {% endif %}
       </div>
-      <div class="lab-project-card__meta">{{ project.funder }}</div>
-      <h3>{{ project.title }}</h3>
-      <p>{{ project.card_summary }}</p>
-      <div class="lab-project-card__tags">
-        {% for tag in project.tags limit:3 %}
-        <span>{{ tag }}</span>
-        {% endfor %}
+      <div class="lab-project-card__body">
+        <div class="lab-project-card__meta">{{ project.funder }}</div>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.card_summary }}</p>
+        <div class="lab-project-card__tags">
+          {% for tag in project.tags limit:3 %}
+          <span>{{ tag }}</span>
+          {% endfor %}
+        </div>
       </div>
     </a>
     {% endfor %}
@@ -77,3 +86,4 @@ header:
     No projects match the current search.
   </div>
 </div>
+{% endcomment %}

@@ -1,0 +1,19 @@
+{% comment %}
+  Photo grid for project page sections.
+  Usage: {% include showcase_photos.html photos=list alt="fallback alt text" class="extra-class" %}
+  Each photo: src (optional; without it a gray placeholder is shown) and caption (optional).
+  Optional position (e.g. "center 45%") moves the crop for that photo only.
+  Optional ratio (width / height, e.g. 1.333) sizes the photo in a fit: row group so all photos share one height.
+{% endcomment %}
+<div class="lab-showcase__grid {{ include.class }}">
+  {% for photo in include.photos %}
+  <figure class="lab-showcase__item"{% if photo.ratio %} style="flex: {{ photo.ratio }} 1 0;"{% endif %}>
+    {% if photo.src %}
+    <img src="{{ photo.src | relative_url }}" alt="{{ photo.caption | default: include.alt }}" loading="lazy"{% if photo.position %} style="object-position: {{ photo.position }};"{% endif %}>
+    {% else %}
+    <div class="lab-showcase__placeholder"><i class="fa fa-picture-o" aria-hidden="true"></i><span>Photo to be added</span></div>
+    {% endif %}
+    {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+  </figure>
+  {% endfor %}
+</div>

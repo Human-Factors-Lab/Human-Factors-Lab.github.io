@@ -1,0 +1,80 @@
+{% comment %}
+  Project menu. Usage:
+    {% include project_menu.html project=page style="cards" %}   -> card grid on the project home page
+    {% include project_menu.html project=page style="inside" %}  -> button first, then the cards, no title (inside another box)
+    {% include project_menu.html project=parent style="tabs" %}  -> tab bar on project sub-pages
+  Items come from the project's `menu:` front matter. An item with `coming_soon: true`
+  is shown but not clickable.
+{% endcomment %}
+{% assign proj = include.project %}
+{% if proj.menu %}
+{% if include.style == "tabs" %}
+<nav class="lab-project-tabs" aria-label="{{ proj.title }} sections">
+  <a href="{{ proj.url | relative_url }}" class="lab-project-tabs__item{% if page.url == proj.url %} is-active{% endif %}">
+    <i class="fa fa-home"></i> Overview
+  </a>
+  {% for item in proj.menu %}
+    {% if item.coming_soon %}
+  <span class="lab-project-tabs__item is-disabled" title="Coming soon">
+    {% if item.icon %}<i class="{{ item.icon }}"></i> {% endif %}{{ item.title }}
+  </span>
+    {% else %}
+  <a href="{{ item.url | relative_url }}" class="lab-project-tabs__item{% if page.url == item.url %} is-active{% endif %}">
+    {% if item.icon %}<i class="{{ item.icon }}"></i> {% endif %}{{ item.title }}
+  </a>
+    {% endif %}
+  {% endfor %}
+</nav>
+{% else %}
+<div class="lab-project-menu">
+  {% if include.style == "inside" %}
+  {% if proj.menu_button %}
+  <div class="lab-project-menu__action mb-3">
+    <a href="{{ proj.menu_button.url | relative_url }}" class="btn btn-danger lab-cta"><i class="fa fa-lock" aria-hidden="true"></i> {{ proj.menu_button.label }}</a>
+    {% if proj.menu_button.note %}<span class="lab-project-menu__action-note">{{ proj.menu_button.note }}</span>{% endif %}
+  </div>
+  {% endif %}
+  {% else %}
+  <h3 class="lab-project-menu__title">{{ proj.menu_title | default: "Explore this project" }}</h3>
+  {% if proj.menu_intro %}<p class="lab-project-menu__intro">{{ proj.menu_intro }}</p>{% endif %}
+  {% if proj.menu_note %}<p class="lab-project-menu__note">{{ proj.menu_note }}</p>{% endif %}
+  {% endif %}
+  <div class="lab-project-grid">
+    {% for item in proj.menu %}
+      {% if proj.menu_button %}
+    <!-- Single-button mode: items are listed for information only; access is through the one button below -->
+    <div class="lab-project-card lab-project-card--static">
+      <div class="lab-project-card__head">
+        <div class="lab-project-card__icon"><i class="{{ item.icon | default: 'fa fa-folder-open' }}"></i></div>
+        <h3>{{ item.title }}</h3>
+      </div>
+      {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+    </div>
+        {% continue %}
+      {% endif %}
+      {% if item.coming_soon %}
+    <div class="lab-project-card lab-project-card--disabled">
+      {% else %}
+    <a href="{{ item.url | relative_url }}" class="lab-project-card">
+      {% endif %}
+      <div class="lab-project-card__icon"><i class="{{ item.icon | default: 'fa fa-folder-open' }}"></i></div>
+      {% if item.coming_soon %}<div class="lab-project-card__meta">Coming soon</div>{% endif %}
+      <h3>{{ item.title }}</h3>
+      {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+      {% unless item.coming_soon %}<span class="lab-project-card__more">Open <i class="fa fa-arrow-right"></i></span>{% endunless %}
+      {% if item.coming_soon %}
+    </div>
+      {% else %}
+    </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% if proj.menu_button and include.style != "inside" %}
+  <div class="lab-project-menu__action">
+    <a href="{{ proj.menu_button.url | relative_url }}" class="btn btn-danger"><i class="fa fa-lock" aria-hidden="true"></i> {{ proj.menu_button.label }}</a>
+    {% if proj.menu_button.note %}<span class="lab-project-menu__action-note">{{ proj.menu_button.note }}</span>{% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+{% endif %}

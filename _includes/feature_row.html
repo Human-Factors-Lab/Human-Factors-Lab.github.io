@@ -1,6 +1,6 @@
 {% assign feature_row = page.feature_row %}
 
-<section class="section section-lg pt-lg-0 mt--200">
+<section class="section section-lg pt-lg-0 pb-5 mt--250"><!-- was mt--200; now starts at the same height as the content on other pages -->
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-12">
@@ -12,12 +12,13 @@
               {% capture f_url %}{{ f.url | relative_url }}{% endcapture %}
             {% endif %}
             <div class="col-lg-4">
-              <div class="card card-lift--hover shadow border-0">
-                <div class="card-body py-5{% if f.icon_only %} lab-feature-card--icon-only{% endif %}">
+              <div class="card card-lift--hover shadow border-0 h-100">
+                <div class="card-body py-4 {% if f.icon_only %}lab-feature-card--icon-only{% else %}d-flex flex-column{% endif %}">
                   {% if f.icon_only %}
                   <a href="{{ f_url }}" class="icon icon-shape icon-shape-{{ f.icon_color}} rounded-circle mb-0 lab-feature-icon-link" aria-label="Open research projects">
                   {% else %}
-                  <div class="icon icon-shape icon-shape-{{ f.icon_color}} rounded-circle mb-4">
+                  <div class="d-flex align-items-center mb-3">
+                  <div class="icon icon-shape icon-shape-{{ f.icon_color}} rounded-circle">
                   {% endif %}
                     {% if f.icon_image %}
                     <img src="{{ f.icon_image | relative_url }}" alt="{{ f.title }} icon" class="lab-feature-icon-image">
@@ -28,13 +29,17 @@
                   </a>
                   {% else %}
                   </div>
+                  {% if f.label %}<span class="lab-feature-label">{{ f.label }}</span>{% endif %}
+                  </div>
                   {% endif %}
                   {% unless f.icon_only %}
-                  <h6 class="text-{{ f.color }} text-uppercase">{{ f.title }}</h6>
-                  <p class="description mt-3">{{ f.excerpt | markdownify }}</p>
+                  <h6 class="text-{{ f.color }} text-uppercase"><a href="{{ f_url }}" class="lab-feature-title-link">{{ f.title }}</a></h6>
+                  <div class="description mt-2 lab-feature-desc">{{ f.excerpt | markdownify }}</div>
                   {% endunless %}
                   {% if f.btn_label %}
-                  <a href="{{ f_url }}" class="btn btn-{{ f.color }} {{ f.btn_class }}">{{ f.btn_label }}</a>
+                  {% unless f.icon_only %}<div class="mt-auto">{% endunless %}
+                  <a href="{{ f_url }}" class="btn btn-{{ f.color }} {{ f.btn_class }} lab-cta">{{ f.btn_label }} <i class="fa fa-arrow-right lab-cta__arrow" aria-hidden="true"></i></a>
+                  {% unless f.icon_only %}</div>{% endunless %}
                   {% endif %}
                 </div>
               </div>

@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{% comment %}
+  Layout for a sub-page that belongs to a research project.
+  Front matter needed on the sub-page:
+    project: <slug of the parent project file in _projects/, e.g. nsf-career-vr>
+  The parent project's `menu:` list drives the tab bar shown here.
+{% endcomment %}
+{% assign parent = site.projects | where: "slug", page.project | first %}
+
+{% include page__hero.html %}
+
+<section class="section pt-lg-0 mt--250">
+  <div class="container{% if page.wide %} lab-container-wide{% endif %}">
+    <div class="card card-profile shadow px-4 py-4">
+      {% if parent %}
+      <div class="lab-project-back">
+        <a href="{{ parent.url | relative_url }}"><i class="fa fa-arrow-left"></i> Back to {{ parent.title }}</a>
+      </div>
+
+      {% unless page.hide_menu %}{% include project_menu.html project=parent style="tabs" %}{% endunless %}
+      {% endif %}
+
+      <div class="lab-section-heading">
+        {% if parent and page.hide_kicker != true %}<div class="lab-kicker">{{ parent.funder }} &middot; {{ parent.title }}</div>{% endif %}
+        {% comment %} heading: big title shown on the page (defaults to the page title); subheading: smaller title below it {% endcomment %}
+        <h1>{{ page.heading | default: page.title }}</h1>
+        {% if page.subheading %}<h3 class="mt-4">{{ page.subheading }}</h3>{% endif %}
+        {% if page.intro %}<p>{{ page.intro }}</p>{% endif %}
+      </div>
+
+      {{ content }}
+    </div>
+  </div>
+</section>

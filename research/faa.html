@@ -1,0 +1,139 @@
+---
+# One combined FAA project page, laid out like the NSF CAREER page (layout: project).
+# Previous version (layout: single, listing each FAA project in turn): see the comment at the bottom of this file.
+layout: project
+title: "FAA: Air Traffic Controller Visual Scanning, Training, and Risk Reduction"
+funder: FAA
+card_summary: Eye tracking research with the FAA on air traffic controllers' visual scanning, training, and risk reduction.
+nav_section: home  # highlight "Home" in the top menu (this page is reached from the home page cards)
+permalink: /research/faa/
+anchor: faa  # link target for this section on the Research page (/research.html#faa)
+research_title: Air Traffic Management Systems  # heading used for this section on the Research page
+research_include: research_faa_projects.html  # projects shown in this section on the Research page (_includes/research_faa_projects.html)
+research_link_label: View all FAA-funded projects  # link text at the end of this section on the Research page
+# FAA projects listed right below the title (no box, no logo)
+# Paragraph shown right before the project list
+project_list_intro: >
+  Since 2015, the research team has worked with the FAA on a series of projects about how air traffic
+  controllers scan their displays and surroundings, and how those skills can be trained. The projects range
+  from analyzing expert controllers' visual scanning strategies in control tower and en route simulations to
+  exploring new training approaches, such as game-based and multimodal training. OU also took part as an
+  institutional partner in the FAA Center of Excellence for Technical Training and Human Performance.
+project_list:
+  - title: "Eyes on STARS: Advanced eye tracking for en route air traffic control"
+    # full title: Eyes on STARS: Development of an Advanced Eye Tracking Data Collection and Visualization System for En Route Air Traffic Control
+    years: "2025"
+    desc: Developed a prototype system that captures and visualizes air traffic controllers' eye movements and visual scan paths.
+  - title: Human behaviors and risk reduction in control tower simulations
+    years: 2018–2020
+    desc: Characterized expert controllers' visual scanning strategies in high-fidelity simulations of real airport towers.
+  - title: Gamification of visual scanning strategies
+    years: 2019–2020
+    desc: Explored game-based approaches to training visual scanning strategies.
+  - title: En route visual scanning and conflict mitigation
+    years: 2015–2018
+    desc: Analyzed air traffic controllers' visual search patterns and control strategies on en route displays.
+  - title: Center of Excellence for Technical Training and Human Performance
+    years: 2016–2021
+    desc: OU participated as an institutional partner in this FAA Center of Excellence.
+  - title: Universal Design for Learning and multimodal training
+    years: 2016–2018
+    desc: Explored universal design and multimodal approaches to training.
+# Highlighted project sections shown below the boxes (also used for the FAA section on the Research page)
+highlight_intro: >
+  Two of these projects are highlighted below: <strong>Human behaviors and risk reduction in control tower simulations</strong>
+  and <strong>En route visual scanning and conflict mitigation</strong>.
+highlight_slugs:
+  - faa-airport-tower-vr
+  - faa-enroute-scanning
+back_link:
+  label: Back to Home
+  url: /
+# Previous overview (before the project list paragraph was added):
+#   Research with the Federal Aviation Administration (FAA) on how air traffic controllers scan their
+#   environment, in both control towers and en route radar settings. By recording and analyzing controllers'
+#   eye movements, the projects identify the visual scanning strategies that experts rely on, so that these
+#   strategies can inform training and help reduce risk.
+overview: >
+  Air traffic controllers keep aircraft safely separated by constantly watching fast-changing scenes,
+  from runways and taxiways outside a control tower to traffic on an en route radar display. Knowing where
+  and when to look is a critical skill, yet it is hard to observe and hard to teach. Our research with the
+  Federal Aviation Administration (FAA) uses eye tracking to reveal how expert controllers scan these scenes,
+  so that their strategies can inform training and help reduce risk.
+tags:
+  - faa
+  - air traffic control
+  - eye tracking
+  - simulation
+  - training
+# Previous scope:
+#   scope_summary: These FAA-supported projects study the visual scanning strategies of air traffic controllers in realistic simulations.
+#   details:
+#     - Capture and analyze expert tower controllers' visual scan paths in a high-fidelity simulation of a real control tower.
+#     - Characterize how en route controllers search radar displays, compare aircraft, and manage workload as task complexity changes.
+#     - Identify expert strategies that can be taught to novices to improve safety and performance.
+scope_summary: Eye tracking applied to air traffic control, in high-fidelity simulations of real operational settings.
+details:
+  - Record expert controllers' visual scan paths in control tower and en route radar settings.
+  - Compare scan paths to find the scanning patterns experts share across tasks, such as clear-to-land and clear-to-takeoff.
+  - Link controllers' scanning to workload as task demands, such as the number of aircraft, change.
+  - Turn expert scanning strategies into training tools for novice controllers.
+researchers_title: Researchers & Collaborators
+researchers:
+  - name: '<a href="/people.html#ziho-kang">Ziho Kang</a> (PI)'
+    org: University of Oklahoma
+  - name: 'Saptarshi Mandal'
+    org: University of Oklahoma
+  - name: 'Ricardo Palma Fraga'
+    org: University of Oklahoma
+  - name: 'Sarah McClung'
+    org: University of Oklahoma
+  - name: 'Junehyung Lee'
+    org: University of Oklahoma
+  # was: Collaborators / FAA Civil Aerospace Medical Institute (CAMI)
+  # "Dr." not added: doctorate not yet confirmed
+  - name: 'Jerry Crutchfield and team'
+    org: Aerospace Human Factors Research Division, FAA Civil Aerospace Medical Institute (CAMI)
+# Results & Resources box removed (hidden). To restore, uncomment these lines:
+# menu_title: Results & Resources
+# menu_intro: Results, publications, and shared resources from these projects.
+# menu_note: >
+#   Details of the content will be shared here once the associated work has been published,
+#   to protect the originality of our work currently under review for publication.
+# menu_position: top
+# menu:
+#   - title: Results Showcase
+#     coming_soon: true
+#     icon: fa fa-bar-chart
+#     summary: Visualizations of controller scan patterns and analysis results.
+#   - title: Publications
+#     coming_soon: true
+#     icon: fa fa-book
+#     summary: Papers and presentations from these projects.
+#   - title: Dataset & Code
+#     coming_soon: true
+#     icon: fa fa-database
+#     summary: Data and analysis resources shared from these projects.
+header:
+  # Hide the white title in the header (it repeats the page title) and move the page up, like the NSF CAREER page
+  hide_text: true
+  title: FAA Projects
+  excerpt: >
+    Research with the Federal Aviation Administration on air traffic controllers' visual scanning, training, and risk reduction.
+  background-image: /assets/img/ouhfs/home/scanpathtower.jpg
+---
+
+{% comment %}
+  The highlighted sections are pulled from the FAA project files (see highlight_slugs above), so their text and
+  figures are edited in one place: _projects/faa-airport-tower-vr.md and _projects/faa-enroute-scanning.md.
+  The same include builds the FAA section on the Research page.
+{% endcomment %}
+{% include project_highlights.html source=page %}
+
+{% comment %}
+  PREVIOUS VERSION (layout: single). To roll back, restore this front matter and body:
+    layout: single / title: FAA Projects / permalink: /research/faa/ / header: (same as above)
+    <p class="lab-project-back"><a href="{{ '/' | relative_url }}"><i class="fa fa-arrow-left"></i> Back to Home</a></p>
+    {% assign faa_projects = site.projects | where: "funder", "FAA" | sort: "order" %}
+    {% include research_sections.html projects=faa_projects %}
+{% endcomment %}

@@ -1,0 +1,72 @@
+{% comment %}
+  FAA projects as listed on the Research page (Air Traffic Management Systems section), one after another.
+  Text and order follow the old lab site (ouhfs.github.io/research.html), with typos fixed.
+  Used through `research_include` in research/faa.html. The full FAA page (/research/faa/) is not affected.
+{% endcomment %}
+<div class="lab-subprojects lab-figures-compact">
+
+  <div class="lab-subproject">
+    <p><strong>1. Airport Tower Control Risk Analysis using VR:</strong> This research involves discovering expert air traffic controllers' visual scanning patterns that can be effectively taught to novices to possibly prevent accidents and improve performance.</p>
+    <div class="lab-subproject__row">
+      <figure class="lab-showcase__item" style="flex: 2.98;">
+        <img src="{{ '/assets/img/ouhfs/research/scanpathtower.jpg' | relative_url }}" alt="Expert controller's eye movements overlaid on the recorded field of view in a control tower simulation" loading="lazy">
+      </figure>
+      <figure class="lab-showcase__item" style="flex: 1.73;">
+        <img src="{{ '/assets/img/ouhfs/research/SEA.png' | relative_url }}" alt="Clusters of visual scan paths" loading="lazy">
+      </figure>
+    </div>
+    <p>The image on the left shows the expert's eye movements overlaid onto the recorded field of view. A realistic VR environment was created using eight 60-inch monitors. The centers of the circles indicate the eye fixation locations. The sizes of the circles are proportional to the eye fixation durations. The lines indicate the fast saccadic movements among the eye fixations. The numbers in the circles indicate the eye fixation sequences. The representation of the eye fixation sequence is called a visual scan path. The image on the right shows how the experts' visual scanning patterns can be discovered through clustering many instances of visual scan paths.</p>
+    <p class="lab-research-section__people"><strong>Researchers &amp; Collaborators:</strong> <a href="{{ '/people.html#ziho-kang' | relative_url }}">Ziho Kang</a> (PI), University of Oklahoma | Saptarshi Mandal, University of Oklahoma | Ricardo Palma Fraga, University of Oklahoma | researchers in the Aerospace Human Factors Research Division, FAA Civil Aerospace Medical Institute (CAMI)</p>
+  </div>
+
+  <div class="lab-subproject">
+    <p><strong>2. Eye movement analysis and data visualization:</strong> This research involves a wide variety of methods to aid air traffic controllers with managing multiple dynamic aircraft. Eye tracking data analysis is performed to further understand the cognitive process of controllers as they scan aircraft, then identify and solve conflicts between them. This understanding leads to detailed characterization of scanning strategies and more effective training methods.</p>
+    <figure class="lab-showcase__item lab-showcase__item--wide lab-subproject__fig">
+      <img src="{{ '/assets/img/ouhfs/research/ATC_display.png' | relative_url }}" alt="Simulated air traffic radar display (left) and a controller's eye movement scan (right)" loading="lazy">
+    </figure>
+    <p>The image above on the left shows a zoomed-in area of a realistic simulation of an air traffic radar display. Each green diamond represents an aircraft, the line projecting out represents its travel direction, and the text is a data tag listing the flight number, altitude, and velocity, respectively. The image on the right shows a 1.5-minute eye movement scan of an air traffic controller overlaid on a scenario including 20 aircraft. The circled numbers show the order in which the eye fixations were made, and the white lines connecting them are rapid movements between fixations. There are many ways to characterize these scanning strategies, including categories such as duration, number of comparisons between aircraft, and search patterns.</p>
+    <figure class="lab-showcase__item lab-showcase__item--wide lab-subproject__fig">
+      <img src="{{ '/assets/img/ouhfs/research/eyetracking3.png' | relative_url }}" alt="Eye fixations on a radar display (left) and a directed weighted network of the fixation sequence (right)" loading="lazy">
+    </figure>
+    <p>The image on the left represents a simulated radar display of low-altitude en route airspace. The green dot shows the eye fixation location of an air traffic controller. The green lines represent saccades of the eye movement. The image on the right represents the directed weighted network (DWN) representation of the controller's AOI fixation sequence data. The size and the color of the nodes (AOIs) are proportional to the number of times the AOIs are visited and to the eye fixation duration on the AOIs, respectively (red means longer fixation duration; yellow means shorter fixation duration).</p>
+    <p class="lab-research-section__people"><strong>Researchers &amp; Collaborators:</strong> <a href="{{ '/people.html#ziho-kang' | relative_url }}">Ziho Kang</a> (PI), University of Oklahoma | Saptarshi Mandal, University of Oklahoma | Sarah McClung, University of Oklahoma | researchers in the Aerospace Human Factors Research Division, FAA Civil Aerospace Medical Institute (CAMI)</p>
+  </div>
+
+  <div class="lab-subproject">
+    <p><strong>3. Multimodal Analysis using Neuro-imaging and Eye Movements to Assess Cognitive Workload:</strong> The emergence of wearable sensors that measure physiological signals enables us to monitor mental workload in real time without interfering with everyday operational activity.</p>
+    <div class="lab-subproject__row">
+      <figure class="lab-showcase__item" style="flex: 1.05;">
+        <img src="{{ '/assets/img/ouhfs/research/correlation.jpg' | relative_url }}" alt="Number of aircraft versus number of controller commands" loading="lazy">
+      </figure>
+      <figure class="lab-showcase__item" style="flex: 1.75;">
+        <img src="{{ '/assets/img/ouhfs/research/correlation2.jpg' | relative_url }}" alt="Charts of aircraft count and controller commands across task difficulty" loading="lazy">
+      </figure>
+    </div>
+    <p>The images above show the increase in task difficulty based on the number of aircraft vs. the number of commands issued by the controller. We can investigate the correlations among the eye movement characteristics, brain activities (i.e. oxygenation), and task complexity.</p>
+    <p class="lab-research-section__people"><strong>Researchers &amp; Collaborators:</strong> <a href="{{ '/people.html#ziho-kang' | relative_url }}">Ziho Kang</a> (PI), University of Oklahoma | <a href="https://drexel.edu/biomed/faculty/core/IzzetogluKurtulus/" target="_blank" rel="noopener">Kurtulus Izzetoglu</a> (PI), Drexel University | Ricardo Palma Fraga, University of Oklahoma | Yerram Pratusha Reddy, Drexel University</p>
+  </div>
+
+  <div class="lab-subproject">
+    <p><strong>4. Gamification of visual scanning strategies:</strong> The aim is to develop fun and engaging games to increase the performance of the trainees.</p>
+    <figure class="lab-showcase__item lab-showcase__item--wide lab-showcase__item--narrow lab-subproject__fig">
+      <img src="{{ '/assets/img/ouhfs/research/gamified.jpg' | relative_url }}" alt="Game-based training of visual scanning strategies" loading="lazy">
+    </figure>
+    <p class="lab-research-section__people"><strong>Researchers &amp; Collaborators:</strong> <a href="{{ '/people.html#ziho-kang' | relative_url }}">Ziho Kang</a> (PI), University of Oklahoma | Clay Wyrrick</p>
+  </div>
+
+  <div class="lab-subproject">
+    <p><strong>5. Development of automatic process of mapping eye tracking data to multiple moving objects</strong></p>
+    <p class="lab-research-section__people"><strong>Researchers &amp; Collaborators:</strong> <a href="{{ '/people.html#ziho-kang' | relative_url }}">Ziho Kang</a> (PI), University of Oklahoma | Saptarshi Mandal, University of Oklahoma | researchers in the Aerospace Human Factors Research Division, FAA Civil Aerospace Medical Institute (CAMI)</p>
+  </div>
+
+  <div class="lab-subproject">
+    <p><strong>6. Universal Design for Learning (UDL) and multimodal training:</strong> The aim is to identify and implement the UDL principles to embrace different learning styles in order to support the training of FAA Academy candidates. In addition, this research investigates the possibility of applying state-of-the-art technologies such as augmented reality, virtual reality, eye tracking, and EEG (brain activity).</p>
+    <p class="lab-research-section__people"><strong>Researchers &amp; Collaborators:</strong> <a href="{{ '/people.html#ziho-kang' | relative_url }}">Ziho Kang</a> (PI), University of Oklahoma | Randa R. Shehab (Co-PI) | Lei Ding (Co-PI) | Han Yuan (Co-PI) | Stephen G. West (SME) | Lauren N. Yeagle | Mattlyn R. Dragoo | Josiah Rippetoe | Ricardo Palma Fraga, University of Oklahoma</p>
+  </div>
+
+  <div class="lab-subproject">
+    <p><strong>7. Combined analysis of visual scanning patterns and aircraft control strategies for training intervention:</strong> Develop improved training materials for FAA Academy candidates.</p>
+    <p class="lab-research-section__people"><strong>Researchers &amp; Collaborators:</strong> <a href="{{ '/people.html#ziho-kang' | relative_url }}">Ziho Kang</a> (PI), University of Oklahoma | John Dyer (Co-PI) | Saptarshi Mandal, University of Oklahoma | Ricardo Palma Fraga, University of Oklahoma | Sarah McClung, University of Oklahoma | Kelvin Egwu</p>
+  </div>
+
+</div>

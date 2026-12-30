@@ -8,9 +8,9 @@ header:
 
 ## Laboratory Director
 
-<div class="row align-items-center lab-person">
+<div class="row align-items-center lab-person" id="ziho-kang">
   <div class="col-lg-4 mb-4 mb-lg-0">
-    <img src="/assets/img/ouhfs/people/kang.jpg" alt="Ziho Kang" class="lab-image">
+    <img src="/assets/img/ouhfs/people/ZihoKang2026.png" alt="Ziho Kang" class="lab-image" style="width: 223px; margin-left: 18.5px;">
   </div>
   <div class="col-lg-8">
     <h3>Ziho Kang</h3>

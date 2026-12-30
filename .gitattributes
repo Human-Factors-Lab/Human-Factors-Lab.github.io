@@ -1,0 +1,20 @@
+# Keep line endings as LF (Mac/Linux/GitHub style) for everyone,
+# including people editing on Windows.
+* text=auto eol=lf
+
+# Binary files: never touch line endings
+*.pdf binary
+*.ai binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.mp4 binary
+*.mov binary
+*.zip binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary

@@ -1,0 +1,11 @@
+{% comment %}
+  Lead-in line + highlighted project sections for a combined page (e.g. FAA Projects).
+  Usage: {% include project_highlights.html source=some_page %}
+  The page sets highlight_intro (text) and highlight_slugs (project files in _projects/ to show, in order).
+{% endcomment %}
+{% assign src = include.source %}
+{% if src.highlight_intro %}<p class="lab-section-lead">{{ src.highlight_intro }}</p>{% endif %}
+{% for slug in src.highlight_slugs %}
+{% assign hp = site.projects | where: "slug", slug | first %}
+<div class="lab-figures-compact lab-figures-compact--{{ slug }} {% if forloop.first %}mt-3{% else %}mt-4{% endif %}">{{ hp.content }}</div>
+{% endfor %}

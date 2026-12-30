@@ -1,4 +1,6 @@
 {% capture current_url %}{{ page.url | replace: 'index.html', '' }}{% endcapture %}
+{% comment %} A page can pick which menu item is highlighted with `nav_section: home` in its front matter (used by the featured project pages linked from the home page). {% endcomment %}
+{% assign nav_section = page.nav_section %}
 <nav id="navbar-main" class="navbar navbar-main navbar-expand-lg navbar-transparent navbar-dark headroom">
   <div class="container">
     <a class="navbar-brand mr-lg-4 lab-brand" href="{{ "/index.html" | relative_url }}">
@@ -28,13 +30,13 @@
         </div>
       </div>
       <ul class="navbar-nav navbar-nav-hover align-items-lg-center ml-lg-auto">
-        <li class="nav-item{% if current_url == '/' or current_url == '' %} active{% endif %}">
+        <li class="nav-item{% if nav_section == 'home' or current_url == '/' or current_url == '' %} active{% endif %}">
           <a class="nav-link" href="{{ '/index.html' | relative_url }}"><span class="nav-link-inner--text">Home</span></a>
         </li>
         <li class="nav-item{% if current_url == '/people.html' or current_url == '/people/' %} active{% endif %}">
           <a class="nav-link" href="{{ '/people.html' | relative_url }}"><span class="nav-link-inner--text">People</span></a>
         </li>
-        <li class="nav-item{% if current_url == '/research.html' or current_url == '/research/' %} active{% endif %}">
+        <li class="nav-item{% if nav_section == nil %}{% if current_url == '/research.html' or current_url contains '/research/' %} active{% endif %}{% endif %}">
           <a class="nav-link" href="{{ '/research.html' | relative_url }}"><span class="nav-link-inner--text">Research</span></a>
         </li>
         <li class="nav-item{% if current_url == '/publications.html' or current_url == '/publications/' %} active{% endif %}">

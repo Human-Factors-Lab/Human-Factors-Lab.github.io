@@ -15,6 +15,14 @@
   box-shadow: 0 10px 30px rgba(33, 37, 41, 0.18);
 }
 
+/* Site menu near the top of the page (first ~100px): always sit at the top of the page and scroll away with it,
+   as on first arrival. The theme (headroom) left it stuck to the screen, or hidden, after you scrolled down
+   and came back up, so the menu behaved differently the second time. */
+.navbar-main.headroom--top {
+  position: absolute !important;
+  transform: none !important;
+}
+
 .navbar-nav .nav-item.active .nav-link {
   background: rgba(255, 255, 255, 0.18);
   border-radius: 999px;
@@ -59,7 +67,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 1.5rem;
-  min-height: 320px;
+  /* min-height: 320px; removed so featured cards fit their content */
 }
 
 .lab-feature-icon-link {
@@ -215,6 +223,10 @@
   margin-bottom: 0.9rem;
 }
 
+/* The theme's .footer sets padding: 2.5rem 0, which removed the container's side padding,
+   so the footer row stuck out 15px on phones and the whole page scrolled sideways. */
+.container.footer { padding-left: 15px; padding-right: 15px; }
+
 .lab-footer-divider {
   color: #adb5bd;
   margin: 0 0.8rem;
@@ -262,6 +274,9 @@
 }
 
 .lab-poster-caption-trigger {
+  display: block;      /* own line under the poster (was inline, so it sat beside the image on wide screens) */
+  margin-left: auto;
+  margin-right: auto;
   background: transparent;
   border: 0;
   color: #8b1e1e;
@@ -300,7 +315,7 @@
 }
 
 .lab-project-directory {
-  margin-top: 2rem;
+  margin-top: 1.5rem; /* was 2rem */
 }
 
 .lab-project-toolbar {
@@ -308,7 +323,7 @@
   display: grid;
   gap: 1rem;
   grid-template-columns: minmax(280px, 1.2fr) minmax(280px, 1fr);
-  margin: 2rem 0 1rem;
+  margin: 0 0 1rem; /* was 2rem 0 1rem */
 }
 
 .lab-project-search__label {
@@ -488,3 +503,1181 @@
     justify-content: flex-start;
   }
 }
+
+/* ---------- Project menu (cards on project page, tabs on sub-pages) ---------- */
+.lab-project-menu__title {
+  margin-bottom: 1.25rem;
+}
+
+.lab-project-card__more {
+  color: #8b1e1e;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.lab-project-card--disabled,
+.lab-project-card--disabled:hover {
+  border-style: dashed;
+  box-shadow: none;
+  cursor: default;
+  opacity: 0.6;
+  transform: none;
+}
+
+.lab-project-tabs {
+  border-bottom: 1px solid rgba(23, 43, 77, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+}
+
+.lab-project-tabs__item {
+  background: #f4f5f7;
+  border-radius: 999px;
+  color: #172b4d;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lab-project-tabs__item:hover {
+  background: rgba(139, 30, 30, 0.1);
+  color: #8b1e1e;
+  text-decoration: none;
+}
+
+.lab-project-tabs__item.is-active {
+  background: #8b1e1e;
+  color: #fff;
+}
+
+.lab-project-tabs__item.is-disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.lab-project-tabs__item.is-disabled:hover {
+  background: #f4f5f7;
+  color: #172b4d;
+}
+
+.lab-section-heading {
+  margin-bottom: 0.75rem; /* was 2rem; tighter gap to the first section heading (Results & Resources page) */
+}
+.lab-section-heading h1 { margin-bottom: 0; }
+
+/* Sections on the Results & Resources page (Dataset, 3D Results Showcase) */
+.lab-results-section { margin-bottom: 1.5rem; }
+.lab-results-section + .lab-results-section { margin-top: 0; } /* was 1.5rem, which doubled the space above Dataset */
+.lab-results-list { margin-bottom: 1rem; padding-left: 1.25rem; text-align: left; }
+.lab-results-list li { margin-bottom: 0.4rem; }
+
+/* Example data table in the Dataset section */
+.lab-data-example { display: table; margin: 1.25rem auto 0; } /* as wide as the table, centered */
+.lab-data-example figcaption { caption-side: top; display: table-caption; } /* caption wraps to the table width */
+/* When the section is narrower than the table (~920px), the caption spans the section and the table scrolls sideways
+   inside .table-responsive. Measured on the section, not the window, so it also works on mid-size and zoomed windows.
+   Was: @media (max-width: 991px) { ... }, which let the table stick out of the card between 992px and ~1200px. */
+.lab-results-section { container-type: inline-size; }
+@container (max-width: 940px) { .lab-data-example { display: block; } .lab-data-example figcaption { display: block; } }
+.lab-data-example figcaption { color: #525f7f; text-align: left; font-size: 0.85rem; margin-bottom: 0.75rem; }
+.lab-data-table { border-collapse: collapse; font-size: 0.8rem; width: auto; } /* was width: 100% */
+.lab-data-table th, .lab-data-table td { border-bottom: 1px solid rgba(23, 43, 77, 0.12); padding: 0.4rem 0.9rem; text-align: center; white-space: nowrap; }
+.lab-data-table thead th { border-top: 2px solid #32325d; border-bottom: 1px solid #32325d; color: #32325d; font-weight: 700; }
+.lab-data-table__gap td { color: #525f7f; font-size: 1rem; font-weight: 700; line-height: 1; padding-bottom: 0.25rem; padding-top: 0.25rem; }
+.lab-data-table tbody tr:last-child td { border-bottom: 2px solid #32325d; }
+
+/* "Show full data" button and its pop-up */
+.lab-data-more { margin-top: 1rem; text-align: center; }
+.lab-data-dialog { max-width: 1140px; }
+@media (max-width: 1180px) { .lab-data-dialog { margin-left: 1rem; margin-right: 1rem; max-width: none; } }
+.lab-data-dialog__note { color: #525f7f; font-size: 0.85rem; margin: 0.25rem 0 0; }
+.lab-data-scroll { height: 60vh; overflow: auto; }
+.lab-data-scroll__status { padding: 2rem; text-align: center; }
+.lab-data-scroll .lab-data-table { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; width: 100%; } /* separate: keeps the header lines while it sticks */
+.lab-data-scroll th, .lab-data-scroll td { padding-left: 0.6rem; padding-right: 0.6rem; } /* 16 columns */
+.lab-data-scroll thead th { background: #fff; position: sticky; top: 0; z-index: 1; }
+.lab-data-scroll td { box-sizing: border-box; height: 32px; line-height: 1; padding-bottom: 0; padding-top: 0; } /* 32px = ROW in 3d-results.html */
+.lab-data-scroll__spacer td { border: 0; padding: 0; }
+
+/* ---------- 3D visualization viewer ---------- */
+.lab-viz__switch {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem; /* was 0.75rem */
+  margin-bottom: 1.5rem;
+}
+
+.lab-viz__label {
+  color: #32325d;
+  flex-basis: 100%; /* own line, right above the buttons (was to their left) */
+  font-weight: 600;
+  margin-bottom: -0.25rem;
+}
+
+.lab-viz__btn {
+  background: #e9ecef; /* light gray when not selected (was #fff) */
+  border: 1px solid rgba(23, 43, 77, 0.28); /* was 0.16; firmer edge so it reads as a button */
+  box-shadow: 0 2px 6px rgba(23, 43, 77, 0.12);
+  border-radius: 0.75rem;
+  color: #172b4d;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.75rem 1.25rem;
+  transition: all 0.2s ease;
+}
+
+.lab-viz__btn:hover {
+  border-color: #8b1e1e;
+  box-shadow: 0 4px 12px rgba(23, 43, 77, 0.18);
+  color: #8b1e1e;
+  transform: translateY(-1px);
+}
+
+.lab-viz__btn.is-active {
+  background: #8b1e1e;
+  border-color: #8b1e1e;
+  box-shadow: 0 10px 25px rgba(139, 30, 30, 0.25);
+  color: #fff;
+}
+
+/* Keep the button row on screen while scrolling through the figures (wide screens only: on narrower
+   screens the row wraps to 2-3 lines and would cover too much of the screen).
+   `top` follows the site menu: script sets --lab-viz-top to the menu height while the menu is shown. */
+@media (min-width: 992px) {
+  .lab-viz__switch {
+    background: #fff;
+    margin-left: -1.5rem;   /* span the card's padding (.px-4) so figures do not show at the sides */
+    margin-right: -1.5rem;
+    padding: 0.75rem 1.5rem;
+    position: sticky;
+    top: var(--lab-viz-top, 0px);
+    transition: top 0.3s ease, box-shadow 0.2s ease;
+    z-index: 20;
+  }
+  .lab-viz__switch.is-stuck { box-shadow: 0 6px 12px -6px rgba(23, 43, 77, 0.25); }
+  .lab-viz__switch.is-stuck .lab-viz__label { display: none; } /* label hidden while stuck, to keep the bar short */
+  /* The theme's main { overflow: hidden } stops position: sticky; clip trims the same way but lets it work. */
+  main:has([data-viz]) { overflow: clip; }
+}
+
+/* Session switch (Individual / Multi-person): one joined two-part control, before the visualization buttons */
+.lab-viz__seg {
+  background: #e9ecef;
+  border: 1px solid rgba(23, 43, 77, 0.28);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 6px rgba(23, 43, 77, 0.12);
+  display: inline-flex;
+  flex-wrap: wrap; /* on narrow screens the options wrap inside the frame */
+  gap: 0.25rem;
+  padding: 0.25rem;
+}
+
+.lab-viz__seg-btn {
+  flex: 1 1 auto; /* when the options wrap on narrow screens, each line is filled evenly */
+  background: transparent;
+  border: 0;
+  border-radius: 0.55rem;
+  color: #172b4d;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.5rem 0.85rem; /* was 0.5rem 1rem; narrower so both toggles fit on one row from ~1000px wide */
+  transition: all 0.2s ease;
+}
+
+.lab-viz__seg-btn:hover { color: #8b1e1e; }
+
+/* A visualization that is not available for the chosen session (e.g. heat map for Multi-person VR) */
+.lab-viz__seg-btn:disabled,
+.lab-viz__seg-btn:disabled:hover {
+  color: #8898aa;
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.lab-viz__seg-btn.is-active {
+  background: #8b1e1e;
+  box-shadow: 0 4px 12px rgba(139, 30, 30, 0.25);
+  color: #fff;
+}
+
+.lab-viz__divider {
+  align-self: stretch;
+  background: rgba(23, 43, 77, 0.2);
+  margin: 0.35rem 0.25rem;
+  width: 1px;
+}
+
+/* .lab-viz__views is now a .lab-viz__seg toggle. Was: display: flex; flex-wrap: wrap; gap: 0.75rem; (separate buttons) */
+
+@media (max-width: 991.98px) {
+  .lab-viz__divider { display: none; } /* buttons wrap onto a new line, so no divider */
+}
+
+/* "Coming soon" when a session/visualization has no figures yet, or for one missing figure */
+.lab-viz__soon {
+  align-items: center;
+  background: #f4f5f7;
+  border: 1px dashed rgba(23, 43, 77, 0.2);
+  border-radius: 1rem;
+  color: #6b7c93;
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.lab-viz__soon i { font-size: 2.5rem; margin-bottom: 0.75rem; }
+.lab-viz__soon p { margin-bottom: 0; }
+
+.lab-viz__soon--small {
+  display: block;
+  padding: 1rem;
+}
+
+.lab-viz__soon--small i { font-size: 1rem; margin: 0 0.35rem 0 0; }
+
+.lab-viz__head {
+  align-items: center; /* was flex-start, when a heading sat above the description */
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.lab-viz__desc {
+  color: #525f7f;
+  margin-bottom: 1.5rem;
+}
+
+/* Scenario groups (Semantic Network, Chemistry, Training) and one figure per scenario */
+.lab-viz__group {
+  border-bottom: 1px solid rgba(23, 43, 77, 0.12);
+  color: #32325d;
+  margin: 2rem 0 1rem;
+  padding-bottom: 0.4rem;
+}
+
+.lab-viz__item { margin-bottom: 2rem; }
+
+/* "Download data" and "Full screen" buttons beside each figure title */
+.lab-viz__actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.lab-viz__actions .btn { margin: 0; } /* the theme adds a left margin to a .btn that follows another */
+
+.lab-viz__head h5 {
+  color: #32325d;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.lab-viz__head h3 {
+  margin-bottom: 0.35rem;
+}
+
+.lab-viz__head p {
+  color: #525f7f;
+  margin-bottom: 0;
+}
+
+.lab-container-wide {
+  max-width: 1320px;
+}
+
+.lab-viz__frame {
+  background: #f4f5f7;
+  border: 1px solid rgba(23, 43, 77, 0.08);
+  border-radius: 1rem;
+  height: 520px;
+  overflow: hidden;
+  position: relative;
+}
+
+.lab-viz__frame.is-ready {
+  background: #fff;
+}
+
+/* The iframe is sized by script to the full figure (and scaled down on small screens). */
+.lab-viz__frame iframe {
+  border: 0;
+  display: block;
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  transform-origin: top left;
+  width: 100%;
+}
+
+.lab-viz__loading {
+  align-items: center;
+  background: #f4f5f7;
+  color: #6b7c93;
+  display: flex;
+  flex-direction: column;
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+  z-index: 1;
+}
+
+.lab-viz__loading[hidden] {
+  display: none;
+}
+
+.lab-viz__loading i {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.lab-viz__placeholder {
+  align-items: center;
+  color: #6b7c93;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+}
+
+.lab-viz__placeholder[hidden] {
+  display: none;
+}
+
+.lab-viz__placeholder i {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 767.98px) {
+  .lab-viz__head {
+    flex-direction: column;
+  }
+
+  .lab-viz__frame {
+    height: 360px;
+  }
+}
+
+/* Home page: logo icon next to research project card titles */
+.lab-card-title {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.lab-card-logo {
+  flex-shrink: 0;
+  height: 44px;
+  object-fit: contain;
+  width: 44px;
+}
+
+.lab-card-logo--icon {
+  align-items: center;
+  color: #8b1e1e;
+  display: inline-flex;
+  font-size: 1.6rem;
+  justify-content: center;
+}
+
+.lab-card--square {
+  aspect-ratio: 1 / 1;
+  height: auto;
+  overflow: hidden;
+}
+
+.lab-card-placeholder {
+  color: #8898aa;
+  font-style: italic;
+}
+
+/* Compact square card for the 5-in-a-row research project layout */
+.lab-card--compact {
+  padding: 1.1rem;
+}
+
+.lab-card--compact .lab-card-title {
+  align-items: flex-start;
+  flex-direction: column;
+  font-size: 0.875rem;
+  gap: 0.5rem;
+  line-height: 1.3;
+}
+
+.lab-card--compact .lab-card-placeholder {
+  font-size: 0.85rem;
+}
+
+.lab-card--compact .lab-card-text {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  margin-bottom: 0;
+}
+
+.lab-card--compact .lab-card-logo {
+  height: 32px;
+  width: 32px;
+}
+
+.lab-card--compact .lab-card-logo--icon {
+  font-size: 1.25rem;
+}
+
+.lab-card--compact .lab-card-title {
+  margin-bottom: 0.5rem;
+}
+
+.lab-card--compact {
+  padding: 0.9rem 1rem;
+}
+
+.lab-card--compact .lab-card-text {
+  line-height: 1.35;
+}
+
+/* Home page feature cards: "Featured Project #N" label next to the icon */
+.lab-feature-label {
+  color: #8898aa;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-left: 0.9rem;
+  text-transform: uppercase;
+}
+
+.lab-feature-desc p {
+  margin-top: 0;
+}
+
+/* Optional short text under "Explore this project" (project front matter: menu_intro) */
+.lab-project-menu__title + .lab-project-menu__intro {
+  margin-top: -0.75rem;
+}
+
+.lab-project-menu__intro {
+  color: inherit;
+  margin-bottom: 0.5rem;
+  max-width: 48rem;
+}
+
+.lab-project-menu__note {
+  color: #5f6b7a;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+  max-width: 48rem;
+}
+
+/* Project page: "The VR Learning System in Action" section (front matter: showcase) */
+.lab-showcase__intro {
+  max-width: 52rem;
+}
+
+.lab-showcase__grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  margin-top: 1.5rem;
+}
+
+.lab-showcase__item {
+  margin: 0;
+}
+
+.lab-showcase__item img,
+.lab-showcase__placeholder {
+  aspect-ratio: 16 / 10;
+  border-radius: 0.75rem;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.lab-showcase__placeholder {
+  align-items: center;
+  background: #e9ecef;
+  color: #8898aa;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.lab-showcase__placeholder i {
+  font-size: 1.75rem;
+}
+
+.lab-showcase__item figcaption {
+  color: #5f6b7a;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.lab-showcase__citation {
+  border-left: 3px solid #8b1e1e;
+  color: #5f6b7a;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  max-width: 52rem;
+  padding-left: 0.9rem;
+}
+
+.lab-showcase__citation p {
+  margin-bottom: 0;
+}
+
+.lab-showcase__citation p + p {
+  margin-top: 0.4rem;
+}
+
+.lab-showcase__citation a {
+  overflow-wrap: anywhere;
+}
+
+.lab-showcase__after {
+  margin-top: 1.5rem;
+}
+
+.lab-showcase__sub {
+  border-top: 1px solid rgba(23, 43, 77, 0.08);
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+}
+
+.lab-showcase__sub h4 {
+  color: #cc3333; /* same red as the section headings */
+  margin-bottom: 1rem;
+}
+
+/* Project page sections: subsections and photo groups (front matter: subsections, photo_groups) */
+.lab-showcase__sub {
+  border-top: 1px solid rgba(23, 43, 77, 0.08);
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+}
+
+.lab-showcase__sub h4 {
+  margin-bottom: 0.9rem;
+}
+
+.lab-showcase__grid--small {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  margin-top: 0.75rem;
+}
+
+.lab-showcase__group-label {
+  color: #8b1e1e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-top: 1.5rem;
+  text-transform: uppercase;
+}
+
+/* ===== "More from This Project": two preview versions (pick one, delete the other) ===== */
+/* Temporary label above each preview version */
+.lab-preview-label {
+  border-top: 2px dashed #adb5bd;
+  color: #8898aa;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 2.5rem 0 1rem;
+  padding-top: 0.5rem;
+  text-transform: uppercase;
+}
+
+/* Version A: in a container. Inner cards are flatter at rest; hover lift is unchanged. */
+.lab-project-more--boxed .lab-project-card {
+  box-shadow: 0 2px 8px rgba(23, 43, 77, 0.05);
+}
+
+.lab-project-more--boxed .lab-project-card:hover {
+  box-shadow: 0 24px 55px rgba(23, 43, 77, 0.14);
+}
+
+.lab-project-more--boxed .lab-project-card--disabled,
+.lab-project-more--boxed .lab-project-card--disabled:hover {
+  box-shadow: none;
+}
+
+/* Version B: no container, inset to line up with the text inside the containers (28px padding + 1px border) */
+.lab-project-more--inset {
+  padding: 0 29px;
+}
+
+/* Page header (hero): same height on every page so the background photo
+   is scaled and cropped the same way everywhere. */
+.page__hero {
+  background-position: center;
+}
+
+@media (min-width: 992px) {
+  .section-shaped:has(> .page__hero) {
+    min-height: 520px; /* was 580px */
+  }
+  .section-shaped:has(> .page__hero) > .container {
+    padding-top: 2rem !important;
+    padding-bottom: 1rem !important;
+  }
+}
+
+/* Featured cards: no extra space under the description */
+.lab-feature-desc p:last-child {
+  margin-bottom: 0;
+}
+
+/* Featured cards: clickable title keeps the title color, underlines on hover */
+.lab-feature-title-link,
+.lab-feature-title-link:hover,
+.lab-feature-title-link:focus {
+  color: inherit;
+}
+.lab-feature-title-link:hover,
+.lab-feature-title-link:focus {
+  text-decoration: underline;
+}
+
+/* Research page: one project card per row (full width) */
+.lab-project-grid--list {
+  grid-template-columns: 1fr;
+}
+
+/* Research page: condensed row card (icon on the left, text on the right) */
+.lab-project-card--row {
+  align-items: flex-start;
+  display: flex;
+  gap: 1.1rem;
+  padding: 1.1rem 1.4rem;
+}
+/* Hover: keep the card still; only the title reacts */
+.lab-project-card--row:hover,
+.lab-project-card--row:focus {
+  border-color: rgba(23, 43, 77, 0.08);
+  box-shadow: 0 18px 45px rgba(23, 43, 77, 0.08);
+  transform: none;
+}
+.lab-project-card--row:hover h3,
+.lab-project-card--row:focus h3 {
+  color: #8b1e1e;
+  text-decoration: underline;
+}
+.lab-project-card--row .lab-project-card__icon {
+  flex: 0 0 auto;
+  height: 48px;
+  margin-bottom: 0;
+  width: 48px;
+}
+.lab-project-card--row .lab-project-card__icon-image {
+  height: 24px;
+  width: 24px;
+}
+.lab-project-card--row .lab-project-card__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.lab-project-card--row .lab-project-card__meta {
+  font-size: 0.72rem;
+  margin-bottom: 0.2rem;
+}
+.lab-project-card--row h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+.lab-project-card--row p {
+  font-size: 0.92rem;
+  margin-bottom: 0.5rem;
+}
+.lab-project-grid--list {
+  gap: 0.9rem;
+}
+
+/* Full-width photo that keeps its own shape (no cropping) */
+.lab-showcase__item--wide img {
+  aspect-ratio: auto;
+  height: auto;
+}
+
+/* 3D results page: three snapshots in a row, whole picture shown (16:9), thin border for the white chart */
+.lab-snapshots { margin-top: 1rem; }
+/* Small gaps so the pictures use the full text width (Bootstrap default gap was 30px) */
+.lab-snapshots.row { margin-left: -4px; margin-right: -4px; }
+.lab-snapshots > .lab-showcase__item { padding-left: 4px; padding-right: 4px; }
+.lab-snapshots .lab-showcase__item figcaption { padding: 0 0.6rem; }
+/* No extra space between the captions and the next section when the pictures are in one row */
+@media (min-width: 768px) { .lab-snapshots > .lab-showcase__item { margin-bottom: 0 !important; } }
+.lab-snapshots .lab-showcase__item img { aspect-ratio: 16 / 9; border: 1px solid #dde3ea; }
+
+/* Figure at two-thirds width, centered (full width on phones) */
+.lab-showcase__item--two-thirds {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 66.666%;
+}
+@media (max-width: 767.98px) {
+  .lab-showcase__item--two-thirds {
+    max-width: 100%;
+  }
+}
+
+/* Figure at half width, centered (for small source images; full width on phones) */
+.lab-showcase__item--half {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 50%;
+}
+@media (max-width: 767.98px) {
+  .lab-showcase__item--half {
+    max-width: 100%;
+  }
+}
+
+/* Figure at about one-third width, centered (for tall/square images; full width on phones) */
+.lab-showcase__item--narrow {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 36%;
+}
+@media (max-width: 767.98px) {
+  .lab-showcase__item--narrow {
+    max-width: 100%;
+  }
+}
+
+/* Awards page: tall photo on the left, two photos stacked on the right */
+.lab-award-photos {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 2fr 3fr;
+  margin: 1.5rem 0 2.5rem;
+}
+.lab-award-photos__tall {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+.lab-award-photos__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.lab-award-photos__stack img {
+  width: 100%;
+}
+@media (max-width: 575.98px) {
+  .lab-award-photos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Home page: funded research projects list (large sponsor logo + summary) */
+.lab-sponsor-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-sponsor {
+  align-items: flex-start;
+  border-top: 1px solid #dee2e6;
+  display: flex;
+  gap: 1.75rem;
+  padding: 1.5rem 0;
+}
+
+.lab-sponsor:first-child {
+  border-top: 0;
+  padding-top: 0.5rem;
+}
+
+.lab-sponsor__logo {
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(50, 50, 93, 0.08);
+  flex-shrink: 0;
+  height: 110px;
+  object-fit: contain;
+  padding: 0.5rem;
+  width: 110px;
+}
+
+.lab-sponsor__name {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.lab-sponsor__projects {
+  margin-bottom: 0;
+  padding-left: 1.1rem;
+}
+
+.lab-sponsor__projects li {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin-bottom: 0.4rem;
+}
+
+.lab-sponsor__projects li:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 575.98px) {
+  .lab-sponsor { gap: 1rem; }
+  .lab-sponsor__logo { height: 72px; width: 72px; }
+}
+
+/* Funded projects: study title on one line, description indented on the next */
+.lab-sponsor__projects li strong { color: inherit; }
+.lab-sponsor__desc {
+  color: inherit;  /* same as body text; was #525f7f (grey) */
+  display: block;
+  padding-left: 1rem;
+}
+
+/* Separator between inline text links */
+.lab-link-sep { color: #adb5bd; margin: 0 0.75rem; }
+
+/* Research page: single-page layout with every project in full */
+.lab-research-index {
+  margin-bottom: 1rem;
+}
+.lab-research-index ol {
+  columns: 2;
+  column-gap: 2.5rem;
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+}
+.lab-research-index li {
+  break-inside: avoid;
+  margin-bottom: 0.35rem;
+}
+.lab-research-section {
+  border-top: 1px solid #dee2e6;
+  padding: 2.5rem 0 1rem;
+  scroll-margin-top: 90px;
+}
+.lab-research-section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+}
+.lab-research-section__people {
+  font-size: 0.95rem;
+}
+.lab-research-section__links {
+  font-size: 0.95rem;
+  margin: 1.25rem 0 0;
+}
+@media (max-width: 767.98px) {
+  .lab-research-index ol { columns: 1; }
+}
+
+/* Research page index: single-column list, title + short description */
+.lab-research-index__list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding-left: 0;
+}
+.lab-research-index__list li {
+  margin-bottom: 0.85rem;
+}
+.lab-research-index__list a {
+  font-weight: 600;
+}
+.lab-research-index__desc {
+  display: block;
+  font-size: 0.92rem;
+  padding-left: 1rem;
+}
+
+/* People page: leave room for the top nav when jumping to a person (e.g. people.html#ziho-kang) */
+.lab-person[id] { scroll-margin-top: 100px; }
+
+/* Project page: "More from this project" box shown at the top, with one access button */
+.lab-project-more--top .lab-project-menu__title { margin-top: 0; }
+/* No hover effect: the card looks the same with or without the cursor over it */
+.lab-project-card--static,
+.lab-project-card--static:hover {
+  border-color: rgba(23, 43, 77, 0.08);
+  box-shadow: none;
+  cursor: default;
+  transform: none;
+  transition: none;
+}
+.lab-project-menu__action {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.lab-project-menu__action .btn { margin: 0; }
+.lab-project-menu__action-note { color: #8898aa; font-size: 0.875rem; }
+
+/* Password page for project materials */
+.lab-access {
+  margin: 1rem auto 2rem;
+  max-width: 460px;
+  text-align: center;
+}
+.lab-access__icon {
+  color: #8b1e1e;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+.lab-access__form {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1.5rem 0 1rem;
+}
+.lab-access__form .btn { margin: 0; }
+.lab-access__msg { color: #8b1e1e; font-size: 0.95rem; }
+.lab-access__help { color: #8898aa; font-size: 0.875rem; }
+
+/* Static menu cards: icon and title on one row, tighter padding */
+.lab-project-card--static { padding: 1.1rem 1.25rem; }
+.lab-project-card--static .lab-project-card__head {
+  align-items: center;
+  display: flex;
+  gap: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+.lab-project-card--static .lab-project-card__head .lab-project-card__icon { flex-shrink: 0; margin-bottom: 0; }
+.lab-project-card--static .lab-project-card__head h3 { margin: 0; }
+.lab-project-card--static p { margin-bottom: 0; }
+.lab-project-more--top .lab-project-grid { margin-top: 1rem; }
+
+/* Smaller gap between the top "Explore This Project" box and the scope/researchers row (was 3rem) */
+.lab-project-more--top + .lab-scope-row { margin-top: 1.5rem !important; }
+
+/* Researchers list: organization in small grey text under each name */
+.lab-researcher-org {
+  color: #8898aa;
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  margin-bottom: 0.35rem;
+}
+
+/* Researchers box: two columns when the list is long (more than 6 people), desktop/tablet only */
+@media (min-width: 576px) {
+  .lab-researcher-list--2col { column-gap: 1.75rem; columns: 2; }
+  .lab-researcher-list--2col li { break-inside: avoid; }
+}
+
+/* Researchers box: group headings (PI, Collaborators, RAs), and names with links in blue instead of the site red */
+.lab-researcher-card .lab-researcher-group { color: #172b4d; font-size: 1.05rem; margin: 1.1rem 0 0.5rem; }
+.lab-researcher-card a,
+.lab-researcher-card a:hover { color: #1f5fa8; }
+
+/* Site-wide text size: 90% of the browser default (16px -> 14.4px), like viewing at 90% zoom.
+   Text and most spacing (rem-based) scale with this. Remove this rule to go back to 100%. */
+html { font-size: 90%; }
+
+/* Smaller icons in the Results & Resources cards (was 58px circle) */
+.lab-project-card--static .lab-project-card__head .lab-project-card__icon { font-size: 0.95rem; height: 40px; width: 40px; }
+
+/* Home page card buttons: look clearly clickable (arrow, normal capitalization, raised, hover response) */
+.btn.lab-cta {
+  box-shadow: 0 4px 10px rgba(139, 30, 30, 0.25);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  padding: 0.7rem 1.35rem;
+  text-transform: none;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.btn.lab-cta .lab-cta__arrow {
+  margin-left: 0.4rem;
+  transition: transform 0.15s ease;
+}
+.btn.lab-cta:hover,
+.btn.lab-cta:focus {
+  background-color: #a3161f;
+  border-color: #a3161f;
+  box-shadow: 0 8px 18px rgba(139, 30, 30, 0.35);
+  transform: translateY(-2px);
+}
+.btn.lab-cta:hover .lab-cta__arrow,
+.btn.lab-cta:focus .lab-cta__arrow {
+  transform: translateX(4px);
+}
+
+/* Header with no white title (header.hide_text: true): shorter, so the page card starts where the title used to be */
+.section-shaped.lab-hero--notext:has(> .page__hero) { min-height: 0; }
+@media (min-width: 992px) {
+  .section-shaped.lab-hero--notext:has(> .page__hero) { min-height: 375px; }
+}
+
+/* ---- Header photo: same size on every page, independent of how much text is in it ----
+   --hero-space: where page content starts = this minus 250px (content boxes use mt--250).
+   --hero-photo: how tall the photo is. Set from the Home page so the photo ends about
+                 two-thirds of the way down the featured cards. */
+:root {
+  --hero-space: 520px;
+  --hero-photo: 437px;
+}
+/* Medium-width windows: the Home tagline wraps to more lines, so leave a bit more room */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  :root { --hero-space: 560px; --hero-photo: 489px; }
+}
+/* Narrow windows (cards stack, content starts below the photo): a plain banner */
+@media (max-width: 991.98px) {
+  :root { --hero-space: 380px; --hero-photo: 380px; }
+}
+.position-relative:has(> .section-shaped > .page__hero) {
+  height: var(--hero-space);
+}
+.section-shaped:has(> .page__hero) {
+  height: var(--hero-photo);
+  min-height: 0 !important;
+  padding-bottom: 0 !important;
+}
+/* NSF-style header with no white title: the photo is the same size as on every other page
+   (so it doesn't look like it changes); only the page box starts higher, where the title would be. */
+@media (min-width: 992px) {
+  .position-relative:has(> .section-shaped.lab-hero--notext) { height: 381px; }
+}
+/* Below 992px the theme turns off mt--250, so the page box dropped below the photo.
+   For the no-title header, keep the box overlapping the photo at every width. */
+@media (max-width: 991.98px) {
+  .position-relative:has(> .section-shaped.lab-hero--notext) + .section { margin-top: -250px !important; padding-top: 0 !important; }
+}
+
+/* Text inside the project section boxes uses the full width of the box (was capped at 52rem / 48rem) */
+.lab-showcase__intro,
+.lab-showcase__citation,
+.lab-project-menu__intro,
+.lab-project-menu__note { max-width: none; }
+
+/* Subsection headings inside a section box: same size as the box's main heading (same level) */
+.lab-showcase__sub h4 { font-size: 1.75rem; }
+
+/* Photo group with fit: full — taller 4:3 boxes (instead of 16:10) with the same rounded corners,
+   so photos lose much less at the top and bottom */
+.lab-showcase__grid--full .lab-showcase__item img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Photo group with fit: poster — one tall image (e.g., a flyer) shown whole at a readable size */
+.lab-showcase__grid--poster { grid-template-columns: minmax(0, 280px); } /* was 360px */
+.lab-showcase__grid--poster .lab-showcase__item img { aspect-ratio: auto; height: auto; object-fit: contain; }
+.lab-showcase__grid--poster { justify-content: center; }
+
+/* Photo group with fit: portrait — tall photos side by side in rows of 4 (2 per row on phones) */
+.lab-showcase__grid--portrait { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; /* 5 per row (was 4; originally 8 per row, gap 0.75rem) */ }
+.lab-showcase__grid--portrait .lab-showcase__item img { aspect-ratio: 2 / 3; /* was 3 / 5 */ object-fit: cover; }
+@media (max-width: 991.98px) { .lab-showcase__grid--portrait { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) { .lab-showcase__grid--portrait { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Photo group with crop: top — crop from the top edge down, so heads are not cut off */
+.lab-showcase__grid--crop-top .lab-showcase__item img { object-position: center top; }
+
+/* Photo group with fit: row — whole photos (no cropping) side by side at the same height.
+   Each photo's width follows its shape (ratio = width / height, set per photo); stacks on phones. */
+.lab-showcase__grid--row { display: flex; gap: 1.25rem; align-items: flex-start; justify-content: center; max-width: 800px; margin-left: auto; margin-right: auto; } /* narrower row = shorter photos, centered */
+.lab-showcase__grid--row .lab-showcase__item { min-width: 0; }
+.lab-showcase__grid--row .lab-showcase__item img { aspect-ratio: auto; width: 100%; height: auto; object-fit: contain; }
+@media (max-width: 575.98px) { .lab-showcase__grid--row { flex-direction: column; } .lab-showcase__grid--row .lab-showcase__item { flex: none !important; width: 100%; } }
+
+
+/* Project pages: keywords right below the title, with space before the overview paragraph */
+.lab-inline-list--under-title { margin: 0 0 1.25rem; }
+
+/* Project list under the title (project_list): same text size as the overview paragraph */
+.lab-project-list li { font-size: inherit; line-height: inherit; }
+
+/* Project list under the title: indented a bit more than other lists (was 1.1rem) */
+.lab-project-list { padding-left: 2.25rem; }
+
+/* Plain lead-in line before a page's highlighted sections (e.g. FAA page): lines up with the text inside the boxes */
+.lab-section-lead { margin: 0.5rem 0 0; padding: 0 1.75rem; }
+
+/* lab-figures-compact (FAA page): figures shown smaller and centered, so they take less height.
+   Whole figures stay visible (scaled down, not cropped). Full width on phones. */
+.lab-figures-compact .lab-showcase__item--wide { margin-left: auto; margin-right: auto; max-width: 75%; }
+.lab-figures-compact .lab-showcase__item--wide.lab-showcase__item--two-thirds { max-width: 50%; }
+@media (max-width: 767.98px) {
+  .lab-figures-compact .lab-showcase__item--wide,
+  .lab-figures-compact .lab-showcase__item--wide.lab-showcase__item--two-thirds { max-width: 100%; }
+}
+
+/* FAA page, En Route section only: figures even smaller (was 75% / 50%) */
+.lab-figures-compact--faa-enroute-scanning .lab-showcase__item--wide { max-width: 60%; }
+.lab-figures-compact--faa-enroute-scanning .lab-showcase__item--wide.lab-showcase__item--two-thirds { max-width: 40%; }
+@media (max-width: 767.98px) {
+  .lab-figures-compact--faa-enroute-scanning .lab-showcase__item--wide,
+  .lab-figures-compact--faa-enroute-scanning .lab-showcase__item--wide.lab-showcase__item--two-thirds { max-width: 100%; }
+}
+
+/* Research page: the lead-in line lines up with the section text (no boxes above it there) */
+.lab-research-section .lab-section-lead { padding: 0; }
+
+/* Research page: no box around each project's sections (plain text and figures; boxes stay on the project pages) */
+.lab-research-section .lab-card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Research page: projects listed one after another inside a section (e.g. Air Traffic Management Systems) */
+.lab-subproject + .lab-subproject { margin-top: 2.25rem; }
+.lab-subproject__fig { margin-bottom: 1rem !important; margin-top: 0.5rem !important; }
+.lab-subproject__people { font-size: 0.95rem; }
+.lab-figures-compact .lab-showcase__item--wide.lab-showcase__item--half { max-width: 40%; }
+.lab-figures-compact .lab-showcase__item--wide.lab-showcase__item--narrow { max-width: 30%; }
+@media (max-width: 767.98px) {
+  .lab-figures-compact .lab-showcase__item--wide.lab-showcase__item--half,
+  .lab-figures-compact .lab-showcase__item--wide.lab-showcase__item--narrow { max-width: 100%; }
+}
+
+/* Research page: two figures side by side at the same height (flex value on each = image width / height) */
+.lab-subproject__row { align-items: flex-start; display: flex; gap: 1.25rem; margin: 0.5rem 0 1rem; }
+.lab-subproject__row .lab-showcase__item { min-width: 0; }
+.lab-subproject__row .lab-showcase__item img { aspect-ratio: auto; height: auto; object-fit: contain; width: 100%; }
+@media (max-width: 575.98px) { .lab-subproject__row { flex-direction: column; } .lab-subproject__row .lab-showcase__item { flex: none !important; width: 100%; } }
+
+/* Research page, Air Traffic Management Systems: every image the same height (200px, like the first two images) */
+.lab-subprojects .lab-showcase__item,
+.lab-subprojects .lab-showcase__item--wide { flex: none !important; margin-left: auto; margin-right: auto; max-width: 100% !important; width: fit-content; }
+.lab-subprojects .lab-showcase__item img { height: 200px !important; max-width: 100%; object-fit: contain; width: auto !important; }
+.lab-subprojects .lab-subproject__row { justify-content: center; }
+@media (max-width: 767.98px) {
+  .lab-subprojects .lab-showcase__item img { height: auto !important; width: 100% !important; }
+}
+
+/* Research page, Air Traffic Management Systems: short centered line between projects */
+.lab-subproject + .lab-subproject { margin-top: 0; }
+.lab-subproject + .lab-subproject::before {
+  border-top: 2px solid #ced4da;
+  content: "";
+  display: block;
+  margin: 2rem auto 2rem;
+  width: 72px;
+}
+.lab-subprojects .lab-subproject__row .lab-showcase__item { margin-left: 0; margin-right: 0; }
+
+/* Research page, top section: Research Methodologies and Examples of Applications */
+.lab-research-index__title { /* plain h2, same as "Laboratory Director" (People) and "Book Chapter" (Publications) */ }
+.lab-research-methods { padding-left: 2.25rem; }
+.lab-research-methods li { margin-bottom: 0.5rem; }
+.lab-research-keywords__title { font-size: 1rem; font-weight: 700; margin: 1.25rem 0 0; }
+.lab-research-keywords .lab-inline-list { gap: 0.5rem; margin-top: 0.6rem; }
+.lab-inline-list.lab-research-keywords { gap: 0.5rem; margin: 0.25rem 0 1.25rem; }
+/* Examples of Applications: titles only now, so less space between items (was 0.85rem) */
+.lab-research-index__list li { margin-bottom: 0.4rem; }
+/* Examples of Applications: indented, smaller titles */
+.lab-research-index__list { padding-left: 1.5rem; }
+.lab-research-index__list a { font-size: 0.92rem; }
+.lab-research-index__list li { margin-bottom: 0.3rem; }

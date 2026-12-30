@@ -17,3 +17,14 @@ _site
 
 #pycharm
 .idea
+
+# 3D results pages and data: kept outside this public repository
+# (../3D Results Cloudflare/site). Never add them here.
+research/nsf-career-vr/3d/
+research/nsf-career-vr/3d-results.html
+research/nsf-career-vr/access.html
+assets/img/ouhfs/research/nsf-career-vr/adaptive/
+assets/img/ouhfs/research/nsf-career-vr/fnirs/
+
+# Internal notes and interview transcripts: never upload to the public repository
+/Claude outputs/

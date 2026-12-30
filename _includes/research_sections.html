@@ -1,0 +1,105 @@
+{% comment %}
+  Single-page project list: an index at the top, then every project shown in full.
+  Usage: {% include research_sections.html projects=some_projects %}
+  Used by research.md (all projects).
+  Projects with `combined_into: <page url>` are shown once, as that page's combined section (e.g. all FAA projects
+  appear as one "FAA" section that links to /research/faa/), at the position of the first of them.
+{% endcomment %}
+{% assign projects = include.projects %}
+<div class="lab-research-page">
+  <nav class="lab-research-index" aria-label="Research methodologies and examples of applications">
+    {% comment %} was: <div class="lab-kicker">Projects on This Page</div> {% endcomment %}
+    <h2 class="lab-research-index__title">Research Methodologies and Examples of Applications</h2>
+    {% include research_methods.html %}
+    <div class="lab-kicker mt-4">Examples of Applications</div>
+    <ul class="lab-research-index__list">
+      {% assign seen_groups = "|" %}
+      {% for project in projects %}
+      {% if project.combined_into %}
+        {% capture group_key %}|{{ project.combined_into }}|{% endcapture %}
+        {% unless seen_groups contains group_key %}
+        {% assign seen_groups = seen_groups | append: group_key %}
+        {% assign cp = site.pages | where: "url", project.combined_into | first %}
+      <li>
+        <a href="#{{ cp.anchor | default: 'combined' }}">{{ cp.research_title | default: cp.title }}</a>
+        {% comment %}hidden: one-line description <span class="lab-research-index__desc">{{ cp.card_summary }}</span>{% endcomment %}
+      </li>
+        {% endunless %}
+      {% else %}
+      <li>
+        <a href="#{{ project.slug }}">{{ project.research_index_title | default: project.research_title | default: project.title }}</a>
+        {% comment %}hidden: one-line description <span class="lab-research-index__desc">{{ project.card_summary }}</span>{% endcomment %}
+      </li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
+
+  {% assign seen_groups = "|" %}
+  {% for project in projects %}
+  {% if project.combined_into %}
+  {% capture group_key %}|{{ project.combined_into }}|{% endcapture %}
+  {% unless seen_groups contains group_key %}
+  {% assign seen_groups = seen_groups | append: group_key %}
+  {% assign cp = site.pages | where: "url", project.combined_into | first %}
+  <section class="lab-research-section" id="{{ cp.anchor | default: 'combined' }}">
+    {% comment %}hidden for now (funder label above the section title): <div class="lab-kicker">{{ cp.funder }}</div>{% endcomment %}
+    <h2>{{ cp.research_title | default: cp.title }}</h2>
+    {% comment %}hidden on the Research page: <p>{{ cp.overview }}</p>{% endcomment %}
+    {% comment %}hidden on the Research page: {% if cp.project_list_intro %}<p>{{ cp.project_list_intro }}</p>{% endif %}{% endcomment %}
+    {% comment %}hidden on the Research page (bullet list of FAA projects; still on the full FAA page):
+    {% if cp.project_list %}
+    <ul class="lab-sponsor__projects lab-project-list mb-3">
+      {% for item in cp.project_list %}
+      <li><strong>{{ item.title }}</strong>{% if item.years %} ({{ item.years }}){% endif %}{% if item.desc %}<span class="lab-sponsor__desc">{{ item.desc }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% endcomment %}
+    {% comment %}hidden on the Research page (combined researchers line; each listed project has its own):
+    {% if cp.researchers %}
+    <p class="lab-research-section__people"><strong>{{ cp.researchers_title | default: "Researchers" }}:</strong> {% for r in cp.researchers %}{% if r.name %}{{ r.name }}{% if r.org %}, {{ r.org }}{% endif %}{% else %}{{ r }}{% endif %}{% unless forloop.last %}; {% endunless %}{% endfor %}</p>
+    {% endif %}
+    {% endcomment %}
+    {% comment %}hidden on the Research page (lead-in + highlighted sections; still on the full FAA page): <div class="mt-3">{% include project_highlights.html source=cp %}</div>{% endcomment %}
+    {% if cp.research_include %}<div class="mt-4">{% include {{ cp.research_include }} %}</div>{% endif %}
+    <p class="lab-research-section__links">
+      <a href="{{ cp.url | relative_url }}">{{ cp.research_link_label | default: "View full project page" }} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+      <span class="lab-link-sep" aria-hidden="true">|</span>
+      <a href="#" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">Back to top <i class="fa fa-arrow-up" aria-hidden="true"></i></a>
+    </p>
+  </section>
+  {% endunless %}
+  {% continue %}
+  {% endif %}
+  <section class="lab-research-section" id="{{ project.slug }}">
+    {% comment %}hidden for now (funder label above the section title): <div class="lab-kicker">{{ project.funder }}</div>{% endcomment %}
+    <h2>{{ project.research_title | default: project.title }}</h2>
+    {% if project.research_include %}
+    {% comment %} This project has its own Research page listing (e.g. Pilot Cockpit Systems): shown instead of the overview, researchers and page content {% endcomment %}
+    {% include {{ project.research_include }} %}
+    {% else %}
+    <p>{{ project.overview }}</p>
+    {% if project.researcher_groups %}
+    {% comment %} Names in groups (e.g. PI, Collaborators, RAs): one line per group {% endcomment %}
+    {% for group in project.researcher_groups %}
+    <p class="lab-research-section__people{% unless forloop.last %} mb-1{% endunless %}"><strong>{{ group.title }}:</strong> {% for r in group.people %}{{ r.name }}{% if r.org %}, {{ r.org }}{% endif %}{% unless forloop.last %} | {% endunless %}{% endfor %}</p>
+    {% endfor %}
+    {% elsif project.researchers %}
+    <p class="lab-research-section__people"><strong>{{ project.researchers_title | default: "Researchers" }}:</strong> {% if project.researchers.first.org %}{% assign sep = " | " %}{% else %}{% assign sep = ", " %}{% endif %}{% for r in project.researchers %}{% if r.name %}{{ r.name }}{% if r.org %}, {{ r.org }}{% endif %}{% else %}{{ r }}{% endif %}{% unless forloop.last %}{{ sep }}{% endunless %}{% endfor %}</p>
+    {% endif %}
+    {% assign body_text = project.content | strip %}
+    {% if body_text != "" %}
+    <div class="mt-3">{{ project.content }}</div>
+    {% endif %}
+    {% endif %}
+    <p class="lab-research-section__links">
+      {% if project.featured %}
+      <a href="{{ project.url | relative_url }}">View full project page <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+      <span class="lab-link-sep" aria-hidden="true">|</span>
+      {% endif %}
+      <a href="#" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">Back to top <i class="fa fa-arrow-up" aria-hidden="true"></i></a>
+    </p>
+  </section>
+  {% endfor %}
+</div>

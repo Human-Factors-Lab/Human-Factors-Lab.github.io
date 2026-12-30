@@ -23,10 +23,13 @@ header:
   <li>Best Student Paper Award, Aerospace Technical Group, HFES (2015) - Saptarshi Mandal.</li>
 </ul>
 
-<div class="lab-image-grid">
-  <img src="/assets/img/ouhfs/awards/ICETT2019award.jpg" alt="ICETT award" class="lab-image">
-  <img src="/assets/img/ouhfs/awards/AminKelvin.jpg" alt="Scholarship recipients" class="lab-image">
-  <img src="/assets/img/ouhfs/awards/SaptarshiPosterComp.jpg" alt="Poster competition award" class="lab-image">
+<!-- Two columns: the tall photo on the left, the other two stacked on the right -->
+<div class="lab-award-photos">
+  <img src="/assets/img/ouhfs/awards/ICETT2019award.jpg" alt="ICETT award" class="lab-image lab-award-photos__tall">
+  <div class="lab-award-photos__stack">
+    <img src="/assets/img/ouhfs/awards/AminKelvin.jpg" alt="Scholarship recipients" class="lab-image">
+    <img src="/assets/img/ouhfs/awards/SaptarshiPosterComp.jpg" alt="Poster competition award" class="lab-image">
+  </div>
 </div>
 
 ## Selected Activities

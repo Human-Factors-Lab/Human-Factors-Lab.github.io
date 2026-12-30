@@ -10,32 +10,61 @@ layout: default
   <div class="container">
     <div class="card card-profile shadow px-4 py-4">
       <div class="lab-project-back">
-        <a href="{{ '/research.html' | relative_url }}"><i class="fa fa-arrow-left"></i> Back to project directory</a>
+        {% if page.back_link %}
+        <a href="{{ page.back_link.url | relative_url }}"><i class="fa fa-arrow-left"></i> {{ page.back_link.label }}</a>
+        {% else %}
+        <a href="{{ '/research.html' | relative_url }}#{{ page.slug }}"><i class="fa fa-arrow-left"></i> Back to Research</a>
+        {% endif %}
       </div>
 
       <div class="row align-items-center">
+        {% if page.image %}
         <div class="col-lg-5 mb-4 mb-lg-0">
           <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" class="lab-image">
         </div>
-        <div class="col-lg-7">
+        {% endif %}
+        <div class="{% if page.image %}col-lg-7{% else %}col-lg-12{% endif %}">
           <div class="lab-kicker">{{ page.funder }}</div>
           <h1>{{ page.title }}</h1>
-          <p>{{ page.overview }}</p>
+          {% comment %} Keywords right below the title (were below the overview paragraph) {% endcomment %}
           {% if page.tags %}
-          <ul class="lab-inline-list">
+          <ul class="lab-inline-list lab-inline-list--under-title">
             {% for tag in page.tags %}
             <li>{{ tag }}</li>
             {% endfor %}
           </ul>
           {% endif %}
+          {% comment %} show_overview: false hides the overview here (the Research page still shows it) {% endcomment %}
+          {% unless page.show_overview == false %}<p>{{ page.overview }}</p>{% endunless %}
         </div>
       </div>
 
-      <div class="row mt-4">
-        <div class="col-lg-8">
+      {% comment %} Optional list of projects right below the title (no box): set project_list in the page, each with title, years, desc {% endcomment %}
+      {% if page.project_list_intro %}<p class="mt-2 mb-3">{{ page.project_list_intro }}</p>{% endif %}
+      {% if page.project_list %}
+      <ul class="lab-sponsor__projects lab-project-list mt-2">
+        {% for item in page.project_list %}
+        <li>
+          <strong>{{ item.title }}</strong>{% if item.years %} ({{ item.years }}){% endif %}
+          {% if item.desc %}<span class="lab-sponsor__desc">{{ item.desc }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if page.menu and page.menu_position == "top" %}
+      <!-- "More from this project" at the top (set menu_position: top in the project file) -->
+      {% comment %} Unboxed version (tried, not used): <div class="lab-project-more lab-project-more--top lab-project-more--open mt-4"> {% endcomment %}
+      <div class="lab-card lab-project-more lab-project-more--top mt-4">
+        {% include project_menu.html project=page style="cards" %}
+      </div>
+      {% endif %}
+
+      <div class="row {% if page.menu_position == "showcase" %}mt-4{% else %}mt-5{% endif %} lab-scope-row">
+        <div class="col-lg-6"><!-- was col-lg-7 (7:5 split) -->
           <div class="lab-card">
             <h3>Project scope</h3>
-            <p>{{ page.card_summary }}</p>
+            <p>{{ page.scope_summary | default: page.card_summary }}</p>
             {% if page.details %}
             <ul class="lab-list-tight">
               {% for detail in page.details %}
@@ -45,13 +74,27 @@ layout: default
             {% endif %}
           </div>
         </div>
-        <div class="col-lg-4 mt-4 mt-lg-0">
-          <div class="lab-card">
-            <h3>Researchers</h3>
-            {% if page.researchers %}
-            <ul class="lab-list-tight">
+        <div class="col-lg-6 mt-4 mt-lg-0"><!-- was col-lg-5 -->
+          <div class="lab-card{% if page.researcher_groups %} lab-researcher-card{% endif %}">
+            <h3>{{ page.researcher_groups_title | default: page.researchers_title | default: "Researchers" }}</h3>
+            {% comment %} researcher_groups: names under small headings; otherwise the single researchers list {% endcomment %}
+            {% if page.researcher_groups %}
+            {% for group in page.researcher_groups %}
+            <h4 class="lab-researcher-group">{{ group.title }}</h4>
+            <ul class="lab-list-tight{% if group.people.size > 1 %} lab-researcher-list--2col{% endif %}">
+              {% for person in group.people %}
+              <li>{{ person.name }}{% if person.org %}<span class="lab-researcher-org">{{ person.org }}</span>{% endif %}</li>
+              {% endfor %}
+            </ul>
+            {% endfor %}
+            {% elsif page.researchers %}
+            <ul class="lab-list-tight{% if page.researchers.size > 6 %} lab-researcher-list--2col{% endif %}">
               {% for researcher in page.researchers %}
+              {% if researcher.name %}
+              <li>{{ researcher.name }}{% if researcher.org %}<span class="lab-researcher-org">{{ researcher.org }}</span>{% endif %}</li>
+              {% else %}
               <li>{{ researcher }}</li>
+              {% endif %}
               {% endfor %}
             </ul>
             {% endif %}
@@ -84,9 +127,106 @@ layout: default
       </div>
       {% endif %}
 
-      {% if content and content != "" %}
+      {% assign body_text = content | strip %}
+      {% if body_text != "" %}
       <div class="mt-4">
         {{ content }}
+      </div>
+      {% endif %}
+
+      {% if page.showcase %}
+      <div class="lab-card lab-showcase mt-4">
+        <h3>{{ page.showcase.title }}</h3>
+        {% if page.showcase.intro %}<div class="lab-showcase__intro">{{ page.showcase.intro | markdownify }}</div>{% endif %}
+        {% if page.menu and page.menu_position == "showcase" %}{% include project_menu.html project=page style="inside" %}{% endif %}
+        {% if page.showcase.photos %}
+        <div class="lab-showcase__grid">
+          {% for photo in page.showcase.photos %}
+          <figure class="lab-showcase__item">
+            {% if photo.src %}
+            <img src="{{ photo.src | relative_url }}" alt="{{ photo.caption | default: page.showcase.title }}" loading="lazy"{% if photo.position %} style="object-position: {{ photo.position }};"{% endif %}>
+            {% else %}
+            <div class="lab-showcase__placeholder"><i class="fa fa-picture-o" aria-hidden="true"></i><span>Photo to be added</span></div>
+            {% endif %}
+            {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+          </figure>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if page.showcase.after_photos %}<div class="lab-showcase__intro lab-showcase__after">{{ page.showcase.after_photos | markdownify }}</div>{% endif %}
+        {% if page.showcase.citation %}<div class="lab-showcase__citation">{{ page.showcase.citation | markdownify }}</div>{% endif %}
+        {% for sub in page.showcase.subsections %}
+        <div class="lab-showcase__sub">
+          <h4>{{ sub.title }}</h4>
+          {% if sub.intro %}<div class="lab-showcase__intro">{{ sub.intro | markdownify }}</div>{% endif %}
+          {% if sub.photos %}{% include showcase_photos.html photos=sub.photos alt=sub.title class="lab-showcase__grid--small" %}{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% for sec in page.extra_sections %}
+      <div class="lab-card lab-showcase mt-4">
+        <h3>{{ sec.title }}</h3>
+        {% if sec.intro %}<div class="lab-showcase__intro">{{ sec.intro | markdownify }}</div>{% endif %}
+        {% if sec.photos %}
+        <div class="lab-showcase__grid">
+          {% for photo in sec.photos %}
+          <figure class="lab-showcase__item">
+            {% if photo.src %}
+            <img src="{{ photo.src | relative_url }}" alt="{{ photo.caption | default: sec.title }}" loading="lazy"{% if photo.position %} style="object-position: {{ photo.position }};"{% endif %}>
+            {% else %}
+            <div class="lab-showcase__placeholder"><i class="fa fa-picture-o" aria-hidden="true"></i><span>Photo to be added</span></div>
+            {% endif %}
+            {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+          </figure>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% for group in sec.photo_groups %}
+        {% if group.label %}<div class="lab-showcase__group-label">{{ group.label }}</div>{% endif %}
+        {% comment %} Optional text shown right below this group's heading, before its photos {% endcomment %}
+        {% if group.intro %}<div class="lab-showcase__intro">{{ group.intro | markdownify }}</div>{% endif %}
+        {% comment %} fit: full shows each whole photo (no cropping); fit: row shows whole photos side by side at the same height (set ratio = width/height on each photo) {% endcomment %}
+        {% if group.fit == "full" %}{% assign grid_class = "lab-showcase__grid--full" %}{% elsif group.fit == "poster" %}{% assign grid_class = "lab-showcase__grid--poster" %}{% elsif group.fit == "portrait" %}{% assign grid_class = "lab-showcase__grid--portrait" %}{% elsif group.fit == "row" %}{% assign grid_class = "lab-showcase__grid--row" %}{% else %}{% assign grid_class = "" %}{% endif %}
+        {% comment %} crop: top keeps the top edge of each photo (trims only the bottom) {% endcomment %}
+        {% if group.crop == "top" %}{% assign grid_class = grid_class | append: " lab-showcase__grid--crop-top" %}{% endif %}
+        {% include showcase_photos.html photos=group.photos alt=group.label class=grid_class %}
+        {% comment %} Optional text shown right below this group's photos {% endcomment %}
+        {% if group.text %}<div class="lab-showcase__intro lab-showcase__after">{{ group.text | markdownify }}</div>{% endif %}
+        {% endfor %}
+        {% if sec.after_photos %}<div class="lab-showcase__intro lab-showcase__after">{{ sec.after_photos | markdownify }}</div>{% endif %}
+        {% if sec.citation %}<div class="lab-showcase__citation">{{ sec.citation | markdownify }}</div>{% endif %}
+        {% for sub in sec.subsections %}
+        <div class="lab-showcase__sub">
+          <h4>{{ sub.title }}</h4>
+          {% if sub.intro %}<div class="lab-showcase__intro">{{ sub.intro | markdownify }}</div>{% endif %}
+          {% if sub.photos %}{% include showcase_photos.html photos=sub.photos alt=sub.title class="lab-showcase__grid--small" %}{% endif %}
+          {% for group in sub.photo_groups %}
+          {% if group.label %}<div class="lab-showcase__group-label">{{ group.label }}</div>{% endif %}
+          {% include showcase_photos.html photos=group.photos alt=group.label class="lab-showcase__grid--small" %}
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+
+      {% if page.menu and page.menu_position != "top" and page.menu_position != "showcase" %}
+      {% comment %} ORIGINAL (no container, full width). To roll back, use this block and delete versions A and B.
+      <div class="mt-5 lab-project-more">
+        {% include project_menu.html project=page style="cards" %}
+      </div>
+      {% endcomment %}
+
+      {% comment %} VERSION A (hidden): inside a container like the sections above.
+      <div class="lab-card lab-project-more lab-project-more--boxed mt-4">
+        {% include project_menu.html project=page style="cards" %}
+      </div>
+      {% endcomment %}
+
+      {% comment %} VERSION B (shown): no container, aligned with the text inside the containers. {% endcomment %}
+      <div class="lab-project-more lab-project-more--inset mt-5">
+        {% include project_menu.html project=page style="cards" %}
       </div>
       {% endif %}
 
